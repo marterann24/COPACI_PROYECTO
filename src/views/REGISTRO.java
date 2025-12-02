@@ -1,5 +1,6 @@
 package views;
 
+import DB.DataBaseConnection;
 import Model.Usuario;
 import cjb.ci.Mensajes;
 import copaci_proyecto.Mtd;
@@ -19,19 +20,32 @@ import java.sql.ResultSet;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
-import DB.DataBaseConnection;
+import com.toedter.calendar.JDateChooser;
+import java.time.ZoneId;
 
 public class REGISTRO extends javax.swing.JFrame {
 
     private Usuario user;
 
-    public REGISTRO() {
+     public REGISTRO() {
         LocalDate fecha = LocalDate.now();
         DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         String fechaFormato = fecha.format(formato);
         initComponents();
         txtfechaAlta.setText(fechaFormato);
-    }
+
+        txtfechaAlta.setEditable(false);
+  
+
+    txtfechaAlta.addMouseListener(new java.awt.event.MouseAdapter() {
+        @Override
+        public void mouseClicked(java.awt.event.MouseEvent evt) {
+            txtfechaAltaMouseClicked(evt);
+        }
+    });
+}
+
+
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -61,9 +75,8 @@ public class REGISTRO extends javax.swing.JFrame {
         txtFecha = new javax.swing.JTextField();
         txtDomicilio = new javax.swing.JTextField();
         boxEstadoCivil = new javax.swing.JComboBox<>();
-        txtOcupacion = new javax.swing.JTextField();
-        txtGradoEstudios = new javax.swing.JComboBox<>();
         txtfechaAlta = new javax.swing.JTextField();
+        txtGradoEstudios = new javax.swing.JComboBox<>();
         txtManzana = new javax.swing.JTextField();
         txtLugarNac = new javax.swing.JTextField();
         txtTelefono = new javax.swing.JTextField();
@@ -75,6 +88,7 @@ public class REGISTRO extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         btnnormal = new javax.swing.JRadioButton();
         btnExtemporaneo = new javax.swing.JRadioButton();
+        txtOcupacion1 = new javax.swing.JTextField();
 
         jRadioButtonMenuItem1.setSelected(true);
         jRadioButtonMenuItem1.setText("jRadioButtonMenuItem1");
@@ -138,9 +152,13 @@ public class REGISTRO extends javax.swing.JFrame {
 
         boxEstadoCivil.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "SOLTERO", "CASADO", "DIVORCIADO" }));
 
-        txtGradoEstudios.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "NINGUNO", "PREESCOLAR", "PRIMARIA", "SECUNDARIA", "PREPARATORIA", "UNIVERSIDAD", "MAESTRIA", "DOCTORADO" }));
+        txtfechaAlta.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtfechaAltaMouseClicked(evt);
+            }
+        });
 
-        txtfechaAlta.setEditable(false);
+        txtGradoEstudios.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "NINGUNO", "PREESCOLAR", "PRIMARIA", "SECUNDARIA", "PREPARATORIA", "UNIVERSIDAD", "MAESTRIA", "DOCTORADO" }));
 
         grupoOriginario.add(btnSi);
         btnSi.setFont(new java.awt.Font("Segoe UI Black", 0, 12)); // NOI18N
@@ -203,28 +221,11 @@ public class REGISTRO extends javax.swing.JFrame {
                 .addGap(27, 27, 27)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jLabel12, javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel7, javax.swing.GroupLayout.Alignment.LEADING))
-                                .addGap(65, 65, 65))
-                            .addComponent(jLabel4)
-                            .addComponent(txtFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtDomicilio, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel3)
-                            .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(boxEstadoCivil, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtOcupacion, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel14)
-                            .addComponent(txtfechaAlta, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(btnnormal)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnExtemporaneo)))
-                        .addGap(44, 44, 44)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel12)
+                            .addComponent(jLabel7)
+                            .addComponent(txtfechaAlta, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(86, 86, 86)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(6, 6, 6)
@@ -245,11 +246,29 @@ public class REGISTRO extends javax.swing.JFrame {
                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                 .addComponent(jLabel13)
                                 .addComponent(txtTelefono, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                    .addComponent(txtGradoEstudios, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtGradoEstudios, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel4)
+                    .addComponent(txtFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtDomicilio, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel3)
+                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(boxEstadoCivil, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel14)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(btnnormal)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnExtemporaneo)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel1Layout.createSequentialGroup()
+                    .addGap(37, 37, 37)
+                    .addComponent(txtOcupacion1, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(390, Short.MAX_VALUE)))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -281,9 +300,7 @@ public class REGISTRO extends javax.swing.JFrame {
                         .addGap(10, 10, 10)
                         .addComponent(jLabel7)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtOcupacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtCertificado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(txtCertificado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jLabel12))
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -303,22 +320,28 @@ public class REGISTRO extends javax.swing.JFrame {
                         .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtGradoEstudios, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(2, 2, 2)
-                        .addComponent(jLabel14)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtfechaAlta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(btnAceptar, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnRegresar, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                            .addComponent(btnRegresar, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(2, 2, 2)
+                        .addComponent(jLabel14)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(txtfechaAlta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnnormal)
                     .addComponent(btnExtemporaneo))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                    .addContainerGap(509, Short.MAX_VALUE)
+                    .addComponent(txtOcupacion1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(131, 131, 131)))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -411,7 +434,31 @@ public class REGISTRO extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnRegresarActionPerformed
 
-    // ========= MÉTODOS EXTRA ===========
+    private void txtfechaAltaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtfechaAltaMouseClicked
+    JDateChooser chooser = new JDateChooser(); 
+    chooser.setDateFormatString("dd/MM/yyyy");
+
+    int opcion = javax.swing.JOptionPane.showConfirmDialog(
+            this,
+            chooser,
+            "Selecciona la fecha de alta",
+            javax.swing.JOptionPane.OK_CANCEL_OPTION
+    );
+
+    if (opcion == javax.swing.JOptionPane.OK_OPTION) {
+        java.util.Date fechaSeleccionada = chooser.getDate();
+        if (fechaSeleccionada != null) {
+            LocalDate fecha = fechaSeleccionada.toInstant()
+                    .atZone(ZoneId.systemDefault())
+                    .toLocalDate();
+
+            DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            txtfechaAlta.setText(fecha.format(formato));
+        }
+    }
+    }//GEN-LAST:event_txtfechaAltaMouseClicked
+
+
 
     private boolean validarFormulario() {
         if (txtNombre.getText().trim().isEmpty()) {
@@ -438,7 +485,7 @@ public class REGISTRO extends javax.swing.JFrame {
             Mensajes.error(this, "Ingrese lugar de nacimiento");
             return false;
         }
-        if (txtOcupacion.getText().trim().isEmpty()) {
+        if (txtOcupacion1.getText().trim().isEmpty()) {
             Mensajes.error(this, "Ingrese ocupación");
             return false;
         }
@@ -479,53 +526,53 @@ public class REGISTRO extends javax.swing.JFrame {
     }
 
     private Usuario crearUsuario() {
-        Usuario u = new Usuario();
+        Usuario user = new Usuario();
 
         // Usamos el certificado que capturas
         String certificado = txtCertificado.getText().trim();
-        u.setCertificado(certificado);
+        user.setCertificado(certificado);
 
-        u.setNombre(txtNombre.getText().trim());
-        u.setManzana(txtManzana.getText().trim());
-        u.setLugarNacimiento(txtLugarNac.getText().trim());
-        u.setDomicilio(txtDomicilio.getText().trim());
-        u.setOcupacion(txtOcupacion.getText().trim());
-        u.setTelefono(txtTelefono.getText().trim());
-        u.setMaxEstudios(txtGradoEstudios.getSelectedItem().toString());
+        user.setNombre(txtNombre.getText().trim());
+        user.setManzana(txtManzana.getText().trim());
+        user.setLugarNacimiento(txtLugarNac.getText().trim());
+        user.setDomicilio(txtDomicilio.getText().trim());
+        user.setOcupacion(txtOcupacion1.getText().trim());
+        user.setTelefono(txtTelefono.getText().trim());
+        user.setMaxEstudios(txtGradoEstudios.getSelectedItem().toString());
 
         // Estado civil: primer carácter de SOLTERO, CASADO, DIVORCIADO (S, C, D)
         String estadoCivilStr = boxEstadoCivil.getSelectedItem().toString();
-        u.setEstadoCivil(estadoCivilStr.charAt(0));
+        user.setEstadoCivil(estadoCivilStr.charAt(0));
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
         // Fecha de nacimiento
         String fechaNacStr = txtFecha.getText().trim();
         if (!fechaNacStr.isEmpty()) {
-            u.setFechaNacimiento(LocalDate.parse(fechaNacStr, formatter));
+            user.setFechaNacimiento(LocalDate.parse(fechaNacStr, formatter));
         }
 
         // Fecha de alta
         String fechaAltaStr = txtfechaAlta.getText().trim();
         if (!fechaAltaStr.isEmpty()) {
-            u.setFechaAlta(LocalDate.parse(fechaAltaStr, formatter));
+            user.setFechaAlta(LocalDate.parse(fechaAltaStr, formatter));
         }
 
         // Originario
         boolean esOriginario = btnSi.isSelected(); // SI = true, NO = false
-        u.setEsOriginario(esOriginario);
+        user.setEsOriginario(esOriginario);
 
         // Extemporáneo
         boolean esExtemporaneo = btnExtemporaneo.isSelected();
-        u.setEsExtemporaneo(esExtemporaneo);
+        user.setEsExtemporaneo(esExtemporaneo);
 
         // Fecha de registro: ahora
-        u.setFechaRegistro(LocalDateTime.now());
+        user.setFechaRegistro(LocalDateTime.now());
 
         // Activo
-        u.setActivo(true);
+        user.setActivo(true);
 
-        return u;
+        return user;
     }
 
     // Inserta y regresa el ID generado (folio)
@@ -611,7 +658,7 @@ public class REGISTRO extends javax.swing.JFrame {
         txtLugarNac.setText("");
         txtDomicilio.setText("");
         boxEstadoCivil.setSelectedIndex(0);
-        txtOcupacion.setText("");
+        txtfechaAlta.setText("");
         txtTelefono.setText("");
         txtCertificado.setText("");
         txtGradoEstudios.setSelectedIndex(0);
@@ -684,7 +731,7 @@ public class REGISTRO extends javax.swing.JFrame {
     private javax.swing.JTextField txtLugarNac;
     private javax.swing.JTextField txtManzana;
     private javax.swing.JTextField txtNombre;
-    private javax.swing.JTextField txtOcupacion;
+    private javax.swing.JTextField txtOcupacion1;
     private javax.swing.JTextField txtTelefono;
     private javax.swing.JTextField txtfechaAlta;
     // End of variables declaration//GEN-END:variables
