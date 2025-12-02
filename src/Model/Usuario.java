@@ -21,7 +21,9 @@ public class Usuario {
     private boolean esOriginario;
     private LocalDateTime fechaRegistro;
     private boolean activo;
-
+    private double pagofaenas;
+    private double pagocoop;
+    
     public Usuario() {
     }
 
