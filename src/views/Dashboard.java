@@ -1,14 +1,6 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package views;
 
-import views.LoginF;
 import javax.swing.JOptionPane;
-import vistas.COOPERACIONES;
-import vistas.FAENASviejo;
-import vistas.REGISTRO;
 
 /**
  *
@@ -187,7 +179,7 @@ public class Dashboard extends javax.swing.JFrame {
     }//GEN-LAST:event_btnRegistrarUsuarioActionPerformed
 
     private void btnFaenasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFaenasActionPerformed
-        new FAENASviejo().setVisible(true);
+        new FAENAS().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnFaenasActionPerformed
 
