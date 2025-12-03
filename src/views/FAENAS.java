@@ -29,8 +29,8 @@ public class FAENAS extends javax.swing.JFrame {
 
     public FAENAS() {
         initComponents();
-        jTable1.getColumnModel().getColumn(2).setCellRenderer(new ColorCellRenderer());
-        DefaultTableModel modelo = (DefaultTableModel) jTable1.getModel();
+        jTable1.getColumnModel().getColumn(2).setCellRenderer(new PagoCellRenderer());
+           DefaultTableModel modelo = (DefaultTableModel) jTable1.getModel();
         // Eliminar todas las filas mientras existan
         while (modelo.getRowCount() > 0) {
             modelo.removeRow(0); // Siempre se elimina la primera fila hasta que la tabla esté vacía [9]
@@ -44,6 +44,8 @@ public class FAENAS extends javax.swing.JFrame {
 
         // Adeudo solo informativo
         txtAdeudo.setEditable(false);
+
+        
     }
 
     @SuppressWarnings("unchecked")
@@ -229,6 +231,7 @@ public class FAENAS extends javax.swing.JFrame {
                     .addContainerGap(80, Short.MAX_VALUE)))
         );
 
+        jTable1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null},
@@ -281,11 +284,11 @@ public class FAENAS extends javax.swing.JFrame {
                 .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(31, 31, 31)
                 .addComponent(btnRegresar)
-                .addGap(66, 66, 66)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnGenerarpago)
-                .addGap(138, 138, 138))
+                .addGap(14, 14, 14))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -297,10 +300,12 @@ public class FAENAS extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnRegresar)
-                    .addComponent(btnGenerarpago))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(btnRegresar)
+                        .addGap(0, 10, Short.MAX_VALUE))
+                    .addComponent(btnGenerarpago, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -693,30 +698,34 @@ public class FAENAS extends javax.swing.JFrame {
     }
 }
 
+    
+    public class PagoCellRenderer extends javax.swing.table.DefaultTableCellRenderer {
 
-    class ColorCellRenderer extends DefaultTableCellRenderer {
+    @Override
+    public java.awt.Component getTableCellRendererComponent(
+            javax.swing.JTable table, Object value, boolean isSelected,
+            boolean hasFocus, int row, int column) {
 
-        @Override
-        public Component getTableCellRendererComponent(
-                JTable table, Object value, boolean isSelected,
-                boolean hasFocus, int row, int column) {
+        super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
 
-            super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+        String val = String.valueOf(value);
 
-            if (column == 2) {
-                if ("O".equals(value)) {
-                    setForeground(Color.GREEN);
-                } else if ("X".equals(value)) {
-                    setForeground(Color.RED);
-                } else {
-                    setForeground(Color.BLACK);
-                }
-            } else {
-                setForeground(Color.BLACK);
-            }
-            return this;
+        // Solo colorear si es O o X
+        if ("O".equalsIgnoreCase(val)) {
+            setBackground(new java.awt.Color(0, 180, 0)); // VERDE
+            setForeground(java.awt.Color.WHITE);
+        } else if ("X".equalsIgnoreCase(val)) {
+            setBackground(new java.awt.Color(200, 0, 0)); // ROJO
+            setForeground(java.awt.Color.WHITE);
+        } else {
+            setBackground(java.awt.Color.WHITE);
+            setForeground(java.awt.Color.BLACK);
         }
+
+        return this;
     }
+}
+
 
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
