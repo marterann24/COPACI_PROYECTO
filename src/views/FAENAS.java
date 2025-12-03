@@ -65,6 +65,9 @@ public class FAENAS extends javax.swing.JFrame {
         btnBuscar = new javax.swing.JButton();
         jLabel7 = new javax.swing.JLabel();
         txtMontoPago = new javax.swing.JTextField();
+        jLabel8 = new javax.swing.JLabel();
+        txtTotalPagado = new javax.swing.JTextField();
+        jLabel9 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         jLabel6 = new javax.swing.JLabel();
@@ -133,6 +136,16 @@ public class FAENAS extends javax.swing.JFrame {
             }
         });
 
+        jLabel8.setText("TOTAL PAGADO:");
+
+        txtTotalPagado.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtTotalPagadoActionPerformed(evt);
+            }
+        });
+
+        jLabel9.setText("mes(es)");
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -145,39 +158,44 @@ public class FAENAS extends javax.swing.JFrame {
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(99, 99, 99)
-                                .addComponent(btnBuscar))
+                                .addComponent(btnBuscar)
+                                .addGap(55, 55, 55))
                             .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addComponent(jLabel2)
-                                .addGap(85, 85, 85)
-                                .addComponent(jLabel3))))
+                                .addComponent(jLabel3)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(txtCostoMes, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
+                                .addComponent(jLabel7)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(txtAdeudo, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)))
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jLabel5)
+                                .addGap(18, 18, 18)
+                                .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 171, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jLabel4)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtAnioNac, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(253, 253, 253)
-                        .addComponent(txtCostoMes, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(91, 91, 91)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jLabel7)
+                        .addGap(121, 121, 121)
+                        .addComponent(jLabel8)
                         .addGap(18, 18, 18)
-                        .addComponent(txtAdeudo, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jLabel5)
+                        .addComponent(txtTotalPagado, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(46, 46, 46)
+                        .addComponent(jLabel2)
                         .addGap(18, 18, 18)
-                        .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 171, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jLabel4)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtAnioNac, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(25, Short.MAX_VALUE))
+                        .addComponent(txtMontoPago, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jLabel9)
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap(53, Short.MAX_VALUE))
             .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(jPanel2Layout.createSequentialGroup()
                     .addGap(91, 91, 91)
                     .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addContainerGap(542, Short.MAX_VALUE)))
-            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(jPanel2Layout.createSequentialGroup()
-                    .addGap(61, 61, 61)
-                    .addComponent(txtMontoPago, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(572, Short.MAX_VALUE)))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -188,29 +206,27 @@ public class FAENAS extends javax.swing.JFrame {
                     .addComponent(jLabel5)
                     .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnBuscar))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 9, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 26, Short.MAX_VALUE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
                     .addComponent(jLabel3)
                     .addComponent(jLabel4)
-                    .addComponent(txtAnioNac, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(txtAnioNac, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtCostoMes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel7)
-                        .addComponent(txtAdeudo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(13, 13, 13))
+                    .addComponent(jLabel7)
+                    .addComponent(txtAdeudo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtMontoPago, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel2)
+                    .addComponent(jLabel8)
+                    .addComponent(txtTotalPagado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel9))
+                .addGap(10, 10, 10))
             .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(jPanel2Layout.createSequentialGroup()
                     .addGap(16, 16, 16)
                     .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(71, Short.MAX_VALUE)))
-            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                    .addContainerGap(82, Short.MAX_VALUE)
-                    .addComponent(txtMontoPago, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap()))
+                    .addContainerGap(80, Short.MAX_VALUE)))
         );
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
@@ -276,7 +292,7 @@ public class FAENAS extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(44, 44, 44)
                 .addComponent(jLabel6)
-                .addGap(45, 45, 45)
+                .addGap(36, 36, 36)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -284,7 +300,7 @@ public class FAENAS extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnRegresar)
                     .addComponent(btnGenerarpago))
-                .addContainerGap(7, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -328,76 +344,103 @@ public class FAENAS extends javax.swing.JFrame {
     }//GEN-LAST:event_btnRegresarActionPerformed
 
     private void btnGenerarpagoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerarpagoActionPerformed
+    String folioText = jTextField2.getText().trim();
+    if (folioText.isEmpty()) {
+        Mensajes.error(this, "Ingrese el folio");
+        return;
+    }
 
-        String folioText = jTextField2.getText().trim();
-        if (folioText.isEmpty()) {
-            Mensajes.error(this, "Ingrese el folio");
-            return;
+    int folio;
+    try {
+        folio = Integer.parseInt(folioText);
+    } catch (NumberFormatException e) {
+        Mensajes.error(this, "El folio debe ser un número");
+        return;
+    }
+
+    // 👉 Cantidad de MESES a pagar
+    String mesesText = txtMontoPago.getText().trim();
+    if (mesesText.isEmpty()) {
+        Mensajes.error(this, "Ingrese cuántos meses desea pagar");
+        return;
+    }
+
+    int meses;
+    try {
+        meses = Integer.parseInt(mesesText);
+    } catch (NumberFormatException e) {
+        Mensajes.error(this, "Los meses deben ser un número entero");
+        return;
+    }
+
+    if (meses <= 0) {
+        Mensajes.error(this, "La cantidad de meses debe ser mayor que 0");
+        return;
+    }
+
+    BigDecimal cien = BigDecimal.valueOf(100);
+    BigDecimal monto = cien.multiply(BigDecimal.valueOf(meses));
+
+    // 👉 Validar que no pague más del adeudo actual
+    BigDecimal adeudoActual = BigDecimal.ZERO;
+    try {
+        if (!txtAdeudo.getText().trim().isEmpty()) {
+            adeudoActual = new BigDecimal(txtAdeudo.getText().trim());
         }
+    } catch (Exception e) {}
 
-        int folio;
-        try {
-            folio = Integer.parseInt(folioText);
-        } catch (NumberFormatException e) {
-            Mensajes.error(this, "El folio debe ser un número");
-            return;
-        }
+    if (monto.compareTo(adeudoActual) > 0) {
+        Mensajes.error(this, "No puede pagar más de lo que debe. Adeudo actual: " + adeudoActual);
+        return;
+    }
 
-        // 👉 AHORA: txtMontoPago1 = cantidad de MESES a pagar
-        String mesesText = txtMontoPago.getText().trim();
-        if (mesesText.isEmpty()) {
-            Mensajes.error(this, "Ingrese cuántos meses desea pagar");
-            return;
-        }
+    // 👉 PROCESAR PAGO EN HILO SECUNDARIO
+    new Thread(() -> {
+        boolean success = generarPago(folio, "FAENA", monto, "Pago de faenas");
 
-        int meses;
-        try {
-            meses = Integer.parseInt(mesesText);
-        } catch (NumberFormatException e) {
-            Mensajes.error(this, "Los meses a pagar deben ser un número entero");
-            return;
-        }
-
-        if (meses <= 0) {
-            Mensajes.error(this, "La cantidad de meses debe ser mayor que 0");
-            return;
-        }
-
-        java.math.BigDecimal cien = java.math.BigDecimal.valueOf(100);
-        java.math.BigDecimal monto = cien.multiply(java.math.BigDecimal.valueOf(meses));
-
-        // (Opcional) No permitir pagar más de lo que debe
-        java.math.BigDecimal adeudoActual = java.math.BigDecimal.ZERO;
-        try {
-            if (!txtAdeudo.getText().trim().isEmpty()) {
-                adeudoActual = new java.math.BigDecimal(txtAdeudo.getText().trim());
+        SwingUtilities.invokeLater(() -> {
+            if (!success) {
+                Mensajes.error(this, "Error al generar pago");
+                return;
             }
-        } catch (NumberFormatException e) {
-            // si falla, ignoramos la validación extra
-        }
 
-        if (adeudoActual.compareTo(java.math.BigDecimal.ZERO) > 0
-                && monto.compareTo(adeudoActual) > 0) {
-            Mensajes.error(this, "No puede pagar más de lo que debe. Adeudo actual: " + adeudoActual);
-            return;
-        }
+            // 1️⃣ MARCAR EN TABLA LOS MESES PAGADOS
+            aplicarPagoATabla(meses);
 
-        new Thread(() -> {
-            boolean success = generarPago(folio, "FAENA", monto, "Pago de faenas");
-            SwingUtilities.invokeLater(() -> {
-                if (success) {
-                    Mensajes.exito(this, "Pago generado correctamente");
-                    buscarYMostrarUsuario(folioText); // recargar info y tabla
-                    txtMontoPago.setText("");        // limpiar campo de meses
-                } else {
-                    Mensajes.error(this, "Error al generar pago");
-                }
-            });
-        }).start();
+            // 2️⃣ RECALCULAR ADEUDO SEGÚN LOS X RESTANTES
+            BigDecimal nuevaDeuda = calcularDeudaFaenasTabla();
+            txtAdeudo.setText(nuevaDeuda.toString());
+
+            // 3️⃣ SUMAR AL TOTAL PAGADO
+            BigDecimal totalActual = new BigDecimal(txtTotalPagado.getText());
+            BigDecimal nuevoTotal = totalActual.add(monto);
+            txtTotalPagado.setText(nuevoTotal.toString());
+
+            // 4️⃣ GUARDAR NUEVO TOTAL EN BD
+            actualizarTotalFaenasBD(folio, nuevoTotal);
+
+            // 5️⃣ LIMPIAR CAMPO
+            txtMontoPago.setText("");
+
+            Mensajes.exito(this, "Pago aplicado correctamente");
+        });
+    }).start();
+      
     }//GEN-LAST:event_btnGenerarpagoActionPerformed
 
 
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        String folioText = jTextField2.getText().trim();
+
+    if (folioText.isEmpty()) {
+        Mensajes.error(this, "Ingrese el folio");
+        return;
+    }
+
+    if (!folioText.matches("\\d+")) {
+        Mensajes.error(this, "El folio debe contener solo números");
+        return;
+    }
         buscarYMostrarUsuario(jTextField2.getText().trim());
     }//GEN-LAST:event_btnBuscarActionPerformed
 
@@ -405,88 +448,96 @@ public class FAENAS extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtMontoPagoActionPerformed
 
+    private void txtTotalPagadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTotalPagadoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtTotalPagadoActionPerformed
+
     private void buscarYMostrarUsuario(String folioText) {
-        if (folioText.isEmpty()) {
-            Mensajes.error(this, "Ingrese el folio");
-            return;
-        }
-
-        int folio;
-        try {
-            folio = Integer.parseInt(folioText);
-        } catch (NumberFormatException e) {
-            Mensajes.error(this, "El folio debe ser un número");
-            return;
-        }
-
-        new Thread(() -> {
-            Usuario usuario = buscarUsuario(folio);
-            CuentaUsuario cuenta = obtenerCuentaUsuario(folio, "FAENA");
-
-            SwingUtilities.invokeLater(() -> {
-                if (usuario == null) {
-                    Mensajes.error(this, "No se encontró usuario con folio " + folio);
-                    limpiarCampos();
-                    return;
-                }
-
-                txtNombre.setText(usuario.getNombre() != null ? usuario.getNombre() : "");
-
-                if (usuario.getFechaNacimiento() != null) {
-                    txtAnioNac.setText(usuario.getFechaNacimiento().format(formatter));
-
-                    BigDecimal totalPagado = cuenta != null ? cuenta.getTotalPago() : BigDecimal.ZERO;
-                    llenarTablaFaenas(usuario.getFechaNacimiento(), totalPagado);
-
-                    BigDecimal deuda = calcularDeudaFaenas(usuario.getFechaNacimiento(), totalPagado);
-
-// 👉 Mostrar la deuda en ADEUDO
-                    txtAdeudo.setText(deuda.toString());
-
-// 👉 El costo mensual se queda fijo en 100
-                    txtCostoMes.setText("100");
-
-                } else {
-                    txtAnioNac.setText("");
-                    Mensajes.error(this, "El usuario no tiene fecha de nacimiento registrada");
-                    limpiarCampos();
-                }
-            });
-        }).start();
+        
+    if (!folioText.matches("\\d+")) {
+        Mensajes.error(this, "El folio debe ser numérico");
+        return;
     }
 
-    private BigDecimal calcularDeudaFaenas(LocalDate fechaNacimiento, BigDecimal totalPagado) {
-        // Convertimos el LocalDate a String con el formato que usa Mtd (dd/MM/yyyy)
-        String fechaTexto = fechaNacimiento.format(formatter);
+    int folio = Integer.parseInt(folioText);
 
-        // Ahora sí usamos los métodos de Mtd que reciben String
-        String fecha18 = Mtd.fechaMayoriaEdad(fechaTexto);
-        int meses = Mtd.mesesTranscurridos(fecha18);
+    new Thread(() -> {
+        Usuario usuario = buscarUsuario(folio);
+        CuentaUsuario cuenta = obtenerCuentaUsuario(folio, "FAENA");
 
-        return BigDecimal.valueOf(meses * 100L).subtract(totalPagado);
+        SwingUtilities.invokeLater(() -> {
+            if (usuario == null) {
+                Mensajes.error(this, "No se encontró usuario con folio " + folio);
+                limpiarCampos();
+                return;
+            }
+
+            txtNombre.setText(usuario.getNombre() != null ? usuario.getNombre() : "");
+
+            if (usuario.getFechaNacimiento() != null) {
+
+                txtAnioNac.setText(usuario.getFechaNacimiento().format(formatter));
+
+                BigDecimal totalPagado = cuenta != null ? cuenta.getTotalPago() : BigDecimal.ZERO;
+                txtTotalPagado.setText(totalPagado.toString());
+
+                llenarTablaFaenas(usuario.getFechaNacimiento(), totalPagado);
+
+                BigDecimal deuda = calcularDeudaFaenasTabla();
+                txtAdeudo.setText(deuda.toString());
+
+                txtCostoMes.setText("100");
+
+            } else {
+                txtAnioNac.setText("");
+                Mensajes.error(this, "El usuario no tiene fecha de nacimiento registrada");
+                limpiarCampos();
+            }
+        });
+    }).start();
     }
+    
+    private BigDecimal calcularDeudaFaenasTabla() {
+    DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+    int mesesAdeudo = 0;
+
+    for (int i = 0; i < model.getRowCount(); i++) {
+        String estado = String.valueOf(model.getValueAt(i, 2));
+        if ("X".equalsIgnoreCase(estado)) {
+            mesesAdeudo++;
+        }
+    }
+
+    return BigDecimal.valueOf(mesesAdeudo * 100L);
+}
 
     private void llenarTablaFaenas(LocalDate fechaNacimiento, BigDecimal totalPagado) {
-        // Convertimos el LocalDate a String
-        String fechaTexto = fechaNacimiento.format(formatter);
-        String fecha18 = Mtd.fechaMayoriaEdad(fechaTexto);
-        String[] meses = Mtd.generarMesesTranscurridos(fecha18);
 
-        DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
-        model.setRowCount(0);
+    String fechaTexto = fechaNacimiento.format(formatter);
+    String fecha18 = Mtd.fechaMayoriaEdad(fechaTexto);
+    String[] meses = Mtd.generarMesesTranscurridos(fecha18);
 
-        BigDecimal restante = totalPagado;
-        jTable1.getColumnModel().getColumn(2).setCellRenderer(new ColorCellRenderer());
-        for (String mesAño : meses) {
-            String[] partes = mesAño.split(" ");
-            String mes = partes[0];
-            String año = partes[1];
+    DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+    model.setRowCount(0);
 
-            char estado = restante.compareTo(BigDecimal.valueOf(100)) >= 0 ? 'O' : 'X';
+    BigDecimal restante = totalPagado;
+
+    for (String mesAño : meses) {
+        String[] partes = mesAño.split(" ");
+        String mes = partes[0];
+        String año = partes[1];
+
+        char estado = 'X';
+
+        if (restante.compareTo(BigDecimal.valueOf(100)) >= 0) {
+            estado = 'O';
             restante = restante.subtract(BigDecimal.valueOf(100));
-            model.addRow(new Object[]{mes, año, estado});
         }
+
+        model.addRow(new Object[]{mes, año, estado});
     }
+}
+
 
     private Usuario buscarUsuario(int folio) {
         String sql = "SELECT nombre, fecha_nacimiento FROM usuarios WHERE id = ?";
@@ -611,6 +662,37 @@ public class FAENAS extends javax.swing.JFrame {
         txtCostoMes.setText("");
         ((DefaultTableModel) jTable1.getModel()).setRowCount(0);
     }
+    
+
+    private void aplicarPagoATabla(int mesesAPagar) {
+    DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+
+    for (int i = 0; i < model.getRowCount() && mesesAPagar > 0; i++) {
+        String estado = String.valueOf(model.getValueAt(i, 2));
+
+        if ("X".equalsIgnoreCase(estado)) {
+            model.setValueAt("O", i, 2);
+            mesesAPagar--;
+        }
+    }
+}
+    
+    private void actualizarTotalFaenasBD(int folio, BigDecimal nuevoTotal) {
+    String sql = "UPDATE cuentas_usuario SET total_pago = ? WHERE usuario_id = ? AND tipo = 'FAENA'";
+
+    try (Connection con = new DataBaseConnection().getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+
+        ps.setBigDecimal(1, nuevoTotal);
+        ps.setInt(2, folio);
+        ps.executeUpdate();
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        Mensajes.error(this, "Error al actualizar total de faenas: " + e.getMessage());
+    }
+}
+
 
     class ColorCellRenderer extends DefaultTableCellRenderer {
 
@@ -679,6 +761,8 @@ public class FAENAS extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
@@ -689,5 +773,6 @@ public class FAENAS extends javax.swing.JFrame {
     private javax.swing.JTextField txtCostoMes;
     private javax.swing.JTextField txtMontoPago;
     private javax.swing.JTextField txtNombre;
+    private javax.swing.JTextField txtTotalPagado;
     // End of variables declaration//GEN-END:variables
 }

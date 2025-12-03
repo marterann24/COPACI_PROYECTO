@@ -38,56 +38,6 @@ public class REGISTRO extends javax.swing.JFrame {
         txtfechaAlta.setText(fechaFormato);
 
         txtfechaAlta.setEditable(false);
-
-        /*
-        
-         {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        LocalDate fechaActual = LocalDate.now();  // Fecha simulada
-
-        try
-        {
-            LocalDate fechaMayoria = LocalDate.parse(fechaMayoriaStr, formatter);
-
-            if (fechaMayoria.isAfter(fechaActual))
-            {
-                return new String[0];  // Vacío si futura
-            }
-
-            // Usar HashSet explícitamente (NO Set)
-            HashSet<Integer> añosSet = new HashSet<Integer>();
-
-            YearMonth inicio = YearMonth.from(fechaMayoria);
-            YearMonth actualYM = YearMonth.from(fechaActual);
-
-            for (YearMonth ym = inicio; !ym.isAfter(actualYM); ym = ym.plusMonths(1))
-            {
-                añosSet.add(ym.getYear());
-            }
-
-            // Convertir a array ordenado
-            Integer[] añosArray = añosSet.toArray(new Integer[añosSet.size()]);
-            Arrays.sort(añosArray);
-            String[] años = new String[añosArray.length];
-            for (int i = 0; i < añosArray.length; i++)
-            {
-                años[i] = String.valueOf(añosArray[i]);
-            }
-
-            return años;
-
-        } catch (DateTimeParseException e)
-        {
-            throw new DateTimeParseException("Formato de fecha inválido: se espera dd/MM/yyyy", fechaMayoriaStr, e.getErrorIndex());
-        }
-    }
-         */
-        txtfechaAlta.addMouseListener(new java.awt.event.MouseAdapter() {
-            @Override
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                txtfechaAltaMouseClicked(evt);
-            }
-        });
     }
 
     @SuppressWarnings("unchecked")
@@ -520,10 +470,7 @@ public class REGISTRO extends javax.swing.JFrame {
             Mensajes.error(this, "Ingrese una manzana");
             return false;
         }
-        if (txtCertificado.getText().trim().isEmpty()) {
-            Mensajes.error(this, "Ingrese un certificado");
-            return false;
-        }
+
         if (txtDomicilio.getText().trim().isEmpty()) {
             Mensajes.error(this, "Ingrese domicilio");
             return false;
@@ -556,6 +503,39 @@ public class REGISTRO extends javax.swing.JFrame {
             Mensajes.error(this, "Elija si es originario");
             return false;
         }
+        
+        // VALIDACIONES DE CAMPOS
+        //Nombre solo letras
+        if (!txtNombre.getText().matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+")) {
+        Mensajes.error(this, "El nombre solo debe contener letras");
+        return false;
+    }
+
+    // Lugar nacimiento solo letras
+    if (!txtLugarNac.getText().matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+")) {
+        Mensajes.error(this, "El lugar de nacimiento solo debe contener letras");
+        return false;
+    }
+
+    // Ocupación solo letras
+    if (!txtOcupacion1.getText().matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+")) {
+        Mensajes.error(this, "La ocupación solo debe contener letras");
+        return false;
+    }
+
+    // Teléfono EXACTAMENTE 10 números
+    if (!txtTelefono.getText().matches("\\d{10}")) {
+        Mensajes.error(this, "El teléfono debe tener exactamente 10 dígitos numéricos");
+        return false;
+    }
+
+    // Certificado OPCIONAL → Si está lleno, solo números
+    if (!txtCertificado.getText().trim().isEmpty() &&
+        !txtCertificado.getText().matches("\\d+")) {
+
+        Mensajes.error(this, "El certificado solo debe contener números (o dejarse vacío)");
+        return false;
+    }
 
         // Validar formato de fechas
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");

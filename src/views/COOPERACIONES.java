@@ -20,13 +20,11 @@ import javax.swing.table.DefaultTableModel;
 
 public class COOPERACIONES extends javax.swing.JFrame {
 
-    /**
-     * Creates new form COOPERACIONES
-     */
     private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     public COOPERACIONES() {
         initComponents();
+        
         DefaultTableModel modelo = (DefaultTableModel) jTable1.getModel();
         // Eliminar todas las filas mientras existan
         while (modelo.getRowCount() > 0) {
@@ -48,20 +46,20 @@ public class COOPERACIONES extends javax.swing.JFrame {
         txtFolio = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         txtAnioNac = new javax.swing.JTextField();
-        jLabel5 = new javax.swing.JLabel();
-        txtCostoCooperacion = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
-        txtAdeudo = new javax.swing.JTextField();
         btnBuscar = new javax.swing.JButton();
         jLabel8 = new javax.swing.JLabel();
         txtNombre = new javax.swing.JTextField();
-        jLabel9 = new javax.swing.JLabel();
-        txtTotalPagado = new javax.swing.JTextField();
         jLabel10 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        txtAdeudo = new javax.swing.JTextField();
+        txtTotalPagado = new javax.swing.JTextField();
         btnGenerarPago = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         btnRegresar = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
+        txtCostoCooperacion = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -78,11 +76,8 @@ public class COOPERACIONES extends javax.swing.JFrame {
         jLabel4.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
         jLabel4.setText("AÑO DE NACIMIENTO:");
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jLabel5.setText("COSTO DE LA COOPERACION:");
-
         jLabel6.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        jLabel6.setText("TOTAL PAGADO(PESOS):");
+        jLabel6.setText("TOTAL PAGADO:");
 
         btnBuscar.setText("Buscar");
         btnBuscar.addActionListener(new java.awt.event.ActionListener() {
@@ -100,6 +95,8 @@ public class COOPERACIONES extends javax.swing.JFrame {
             }
         });
 
+        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/vistas/imagenes/buscar.png"))); // NOI18N
+
         jLabel9.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
         jLabel9.setText("ADEUDO:");
 
@@ -109,8 +106,6 @@ public class COOPERACIONES extends javax.swing.JFrame {
                 txtTotalPagadoActionPerformed(evt);
             }
         });
-
-        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/vistas/imagenes/buscar.png"))); // NOI18N
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -140,15 +135,12 @@ public class COOPERACIONES extends javax.swing.JFrame {
                                 .addComponent(txtAnioNac, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addComponent(jLabel6)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addGap(32, 32, 32)
                                 .addComponent(txtTotalPagado, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jLabel5)
-                                .addGap(18, 18, 18)
-                                .addComponent(txtCostoCooperacion, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(11, 11, 11)
                                 .addComponent(jLabel9)
-                                .addGap(18, 18, 18)
+                                .addGap(66, 66, 66)
                                 .addComponent(txtAdeudo, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addGap(0, 14, Short.MAX_VALUE))))
         );
@@ -170,19 +162,15 @@ public class COOPERACIONES extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
                     .addComponent(txtAnioNac, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(28, 28, 28)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel6)
-                    .addComponent(txtTotalPagado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 25, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel5)
-                    .addComponent(txtCostoCooperacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(32, 32, 32)
+                .addGap(54, 54, 54)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel9)
                     .addComponent(txtAdeudo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap())
+                .addGap(38, 38, 38)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(txtTotalPagado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(25, Short.MAX_VALUE))
         );
 
         btnGenerarPago.setBackground(new java.awt.Color(51, 255, 204));
@@ -224,13 +212,23 @@ public class COOPERACIONES extends javax.swing.JFrame {
             }
         });
 
+        jLabel5.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        jLabel5.setText("MONTO A PAGAR:   $");
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(35, 35, 35)
+                        .addComponent(jLabel5)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtCostoCooperacion, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(12, 12, 12)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
@@ -259,6 +257,10 @@ public class COOPERACIONES extends javax.swing.JFrame {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(54, 54, 54)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel5)
+                            .addComponent(txtCostoCooperacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnGenerarPago, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -295,6 +297,19 @@ public class COOPERACIONES extends javax.swing.JFrame {
     }//GEN-LAST:event_txtNombreActionPerformed
 
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        String folioText = txtFolio.getText().trim();
+
+    if (folioText.isEmpty()) {
+        Mensajes.error(this, "Ingrese el folio");
+        return;
+    }
+
+    if (!folioText.matches("\\d+")) {
+        Mensajes.error(this, "El folio debe contener solo números");
+        return;
+    }
+
+    buscarYMostrarUsuario(folioText);
         buscarYMostrarUsuario(txtFolio.getText());
     }//GEN-LAST:event_btnBuscarActionPerformed
 
@@ -333,56 +348,65 @@ public class COOPERACIONES extends javax.swing.JFrame {
 
     // SUMAR A totalCoop
     actualizarTotalCoop(folio, pago);
+    
+    // ==== ACTUALIZAR ADEUDO Y TOTAL PAGADO EN LA INTERFAZ ====
+
+BigDecimal totalPagadoActual = new BigDecimal(txtTotalPagado.getText());
+BigDecimal adeudoActual = new BigDecimal(txtAdeudo.getText());
+
+// Sumar al total pagado
+BigDecimal nuevoTotalPagado = totalPagadoActual.add(pago);
+
+// Restar del adeudo
+BigDecimal nuevoAdeudo = adeudoActual.subtract(pago);
+
+// Evitar adeudos negativos
+if (nuevoAdeudo.compareTo(BigDecimal.ZERO) < 0) {
+    nuevoAdeudo = BigDecimal.ZERO;
+}
+
+// Actualizar campos visuales
+txtTotalPagado.setText(nuevoTotalPagado.toString());
+txtAdeudo.setText(nuevoAdeudo.toString());
+
 
     Mensajes.exito(this, "Pago marcado correctamente.");
     }//GEN-LAST:event_btnGenerarPagoActionPerformed
 
     private void buscarYMostrarUsuario(String folioText) {
-        if (folioText.isEmpty()) {
-            Mensajes.error(this, "Ingrese el folio");
-            return;
-        }
+        if (!folioText.matches("\\d+")) {
+        Mensajes.error(this, "El folio debe ser numérico");
+        return;
+    }
 
-        int folio;
-        try {
-            folio = Integer.parseInt(folioText);
-        } catch (NumberFormatException e) {
-            Mensajes.error(this, "El folio debe ser un número");
-            return;
-        }
+    int folio = Integer.parseInt(folioText);
 
-        new Thread(() -> {
-            Usuario usuario = buscarUsuario(folio);
-            CuentaUsuario cuenta = obtenerCuentaUsuario(folio, "FAENA");
+    new Thread(() -> {
+        Usuario usuario = buscarUsuario(folio);
+        CuentaUsuario cuenta = obtenerCuentaUsuario(folio, "FAENA");
 
-            SwingUtilities.invokeLater(() -> {
-                if (usuario == null) {
-                    Mensajes.error(this, "No se encontró usuario con folio " + folio);
-                    limpiarCampos();
-                    return;
-                }
+        SwingUtilities.invokeLater(() -> {
+            if (usuario == null) {
+                Mensajes.error(this, "No se encontró usuario con folio " + folio);
+                limpiarCampos();
+                return;
+            }
 
-                txtNombre.setText(usuario.getNombre() != null ? usuario.getNombre() : "");
-                txtTotalPagado.setText(usuario.getPagocoop() + "");
-                if (usuario.getFechaNacimiento() != null) {
-                    txtAnioNac.setText(usuario.getFechaNacimiento().format(formatter));
+            txtNombre.setText(usuario.getNombre() != null ? usuario.getNombre() : "");
+            txtTotalPagado.setText(usuario.getPagocoop() + "");
 
-                    BigDecimal totalPagado = cuenta != null ? cuenta.getTotalPago() : BigDecimal.ZERO;
-                    llenarTablaFaenas(usuario.getFechaNacimiento(), totalPagado);
+            if (usuario.getFechaNacimiento() != null) {
+                txtAnioNac.setText(usuario.getFechaNacimiento().format(formatter));
 
-                    //BigDecimal deuda = calcularDeudaCooperaciones(usuario.getFechaNacimiento(), totalPagado);
-//  Mostrar la deuda en ADEUDO
-                    //txtAdeudo.setText(deuda.toString());
-// El costo mensual se queda fijo en 100
-                    //txtCostoMes.setText("100");
-                } else {
-                    txtAnioNac.setText("");
-                    Mensajes.error(this, "El usuario no tiene fecha de nacimiento registrada");
-                    //limpiarCampos();
-                }
-            });
-        }).start();
+                BigDecimal totalPagado = cuenta != null ? cuenta.getTotalPago() : BigDecimal.ZERO;
+                llenarTablaFaenas(usuario.getFechaNacimiento(), totalPagado);
 
+            } else {
+                txtAnioNac.setText("");
+                Mensajes.error(this, "El usuario no tiene fecha de nacimiento registrada");
+            }
+        });
+    }).start();
     }
 
     private void calcularDeudaCooperaciones(Usuario user) {
