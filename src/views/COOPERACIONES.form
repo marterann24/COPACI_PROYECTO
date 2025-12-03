@@ -230,9 +230,6 @@
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtCostoCooperacion">
-              <Properties>
-                <Property name="text" type="java.lang.String" value="$400"/>
-              </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="jLabel6">
               <Properties>
@@ -274,6 +271,9 @@
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtTotalPagado">
+              <Properties>
+                <Property name="editable" type="boolean" value="false"/>
+              </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtTotalPagadoActionPerformed"/>
               </Events>
@@ -294,6 +294,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="GENERAR PAGO"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnGenerarPagoActionPerformed"/>
+          </Events>
         </Component>
         <Container class="javax.swing.JScrollPane" name="jScrollPane1">
           <AuxValues>
@@ -302,7 +305,7 @@
 
           <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
           <SubComponents>
-            <Component class="javax.swing.JTable" name="tabla">
+            <Component class="javax.swing.JTable" name="jTable1">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Segoe UI Black" size="14" style="0"/>

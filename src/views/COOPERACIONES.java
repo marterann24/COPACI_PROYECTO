@@ -6,11 +6,15 @@ import Model.Usuario;
 import cjb.ci.CtrlInterfaz;
 import cjb.ci.Mensajes;
 import com.sun.jdi.connect.spi.Connection;
+import copaci_proyecto.Mtd;
 import java.math.BigDecimal;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.HashSet;
+import java.util.Set;
 import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 
@@ -23,14 +27,14 @@ public class COOPERACIONES extends javax.swing.JFrame {
 
     public COOPERACIONES() {
         initComponents();
-        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
+        DefaultTableModel modelo = (DefaultTableModel) jTable1.getModel();
         // Eliminar todas las filas mientras existan
         while (modelo.getRowCount() > 0) {
             modelo.removeRow(0); // Siempre se elimina la primera fila hasta que la tabla esté vacía [9]
         }
         // Refresca la tabla
-        tabla.revalidate();
-        tabla.repaint();
+        jTable1.revalidate();
+        jTable1.repaint();
     }
 
     @SuppressWarnings("unchecked")
@@ -56,7 +60,7 @@ public class COOPERACIONES extends javax.swing.JFrame {
         jLabel10 = new javax.swing.JLabel();
         btnGenerarPago = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tabla = new javax.swing.JTable();
+        jTable1 = new javax.swing.JTable();
         btnRegresar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -76,8 +80,6 @@ public class COOPERACIONES extends javax.swing.JFrame {
 
         jLabel5.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
         jLabel5.setText("COSTO DE LA COOPERACION:");
-
-        txtCostoCooperacion.setText("$400");
 
         jLabel6.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
         jLabel6.setText("TOTAL PAGADO(PESOS):");
@@ -101,6 +103,7 @@ public class COOPERACIONES extends javax.swing.JFrame {
         jLabel9.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
         jLabel9.setText("ADEUDO:");
 
+        txtTotalPagado.setEditable(false);
         txtTotalPagado.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtTotalPagadoActionPerformed(evt);
@@ -184,9 +187,14 @@ public class COOPERACIONES extends javax.swing.JFrame {
 
         btnGenerarPago.setBackground(new java.awt.Color(51, 255, 204));
         btnGenerarPago.setText("GENERAR PAGO");
+        btnGenerarPago.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGenerarPagoActionPerformed(evt);
+            }
+        });
 
-        tabla.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        tabla.setModel(new javax.swing.table.DefaultTableModel(
+        jTable1.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},
                 {null, null, null, null, null, null},
@@ -206,7 +214,7 @@ public class COOPERACIONES extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(tabla);
+        jScrollPane1.setViewportView(jTable1);
 
         btnRegresar.setBackground(new java.awt.Color(255, 0, 51));
         btnRegresar.setText("Regresar");
@@ -290,6 +298,45 @@ public class COOPERACIONES extends javax.swing.JFrame {
         buscarYMostrarUsuario(txtFolio.getText());
     }//GEN-LAST:event_btnBuscarActionPerformed
 
+    private void btnGenerarPagoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerarPagoActionPerformed
+         String folioText = txtFolio.getText().trim();
+    if (folioText.isEmpty()) {
+        Mensajes.error(this, "Ingrese el folio");
+        return;
+    }
+
+    int folio;
+    try {
+        folio = Integer.parseInt(folioText);
+    } catch (NumberFormatException e) {
+        Mensajes.error(this, "El folio debe ser un número");
+        return;
+    }
+
+    // OBTENER EL PAGO INGRESADO
+    String cantidadStr = txtCostoCooperacion.getText().trim();
+
+    if (!cantidadStr.matches("\\d+")) {
+        Mensajes.error(this, "Ingrese solo números, sin signos. Ejemplo: 600");
+        return;
+    }
+
+    BigDecimal pago = new BigDecimal(cantidadStr);
+
+    if (pago.compareTo(BigDecimal.ZERO) <= 0) {
+        Mensajes.error(this, "Ingrese una cantidad mayor a 0");
+        return;
+    }
+
+    // PAGAR SEGÚN EL MONTO INGRESADO
+    pagarCantidad(pago);
+
+    // SUMAR A totalCoop
+    actualizarTotalCoop(folio, pago);
+
+    Mensajes.exito(this, "Pago marcado correctamente.");
+    }//GEN-LAST:event_btnGenerarPagoActionPerformed
+
     private void buscarYMostrarUsuario(String folioText) {
         if (folioText.isEmpty()) {
             Mensajes.error(this, "Ingrese el folio");
@@ -311,34 +358,96 @@ public class COOPERACIONES extends javax.swing.JFrame {
             SwingUtilities.invokeLater(() -> {
                 if (usuario == null) {
                     Mensajes.error(this, "No se encontró usuario con folio " + folio);
-                    CtrlInterfaz.limpia(txtAdeudo,txtAnioNac,txtFolio,txtNombre,txtTotalPagado);
+                    limpiarCampos();
                     return;
                 }
 
                 txtNombre.setText(usuario.getNombre() != null ? usuario.getNombre() : "");
-
+                txtTotalPagado.setText(usuario.getPagocoop() + "");
                 if (usuario.getFechaNacimiento() != null) {
                     txtAnioNac.setText(usuario.getFechaNacimiento().format(formatter));
 
                     BigDecimal totalPagado = cuenta != null ? cuenta.getTotalPago() : BigDecimal.ZERO;
                     llenarTablaFaenas(usuario.getFechaNacimiento(), totalPagado);
 
-                    BigDecimal deuda = calcularDeudaFaenas(usuario.getFechaNacimiento(), totalPagado);
-
-// 👉 Mostrar la deuda en ADEUDO
-                    txtAdeudo.setText(deuda.toString());
-
-// 👉 El costo mensual se queda fijo en 100
-                    txtCostoCooperacion.setText("100");
-
+                    //BigDecimal deuda = calcularDeudaCooperaciones(usuario.getFechaNacimiento(), totalPagado);
+//  Mostrar la deuda en ADEUDO
+                    //txtAdeudo.setText(deuda.toString());
+// El costo mensual se queda fijo en 100
+                    //txtCostoMes.setText("100");
                 } else {
                     txtAnioNac.setText("");
                     Mensajes.error(this, "El usuario no tiene fecha de nacimiento registrada");
-                    CtrlInterfaz.limpia(txtAdeudo,txtAnioNac,txtFolio,txtNombre,txtTotalPagado);
+                    //limpiarCampos();
                 }
             });
         }).start();
+
     }
+
+    private void calcularDeudaCooperaciones(Usuario user) {
+
+    }
+
+    private void limpiarCampos() {
+        txtNombre.setText("");
+        txtAnioNac.setText("");
+        txtAdeudo.setText("100");
+        ((DefaultTableModel) jTable1.getModel()).setRowCount(0);
+    }
+
+    private void llenarTablaFaenas(LocalDate fechaNacimiento, BigDecimal totalPagado) {
+        // Convertimos el LocalDate a String
+        String fechaTexto = fechaNacimiento.format(formatter);
+        String fecha18 = Mtd.fechaMayoriaEdad(fechaTexto);
+        String[] meses = Mtd.generarMesesTranscurridos(fecha18);
+
+        DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+        model.setRowCount(0);
+
+        BigDecimal restante = totalPagado;
+        //jTable1.getColumnModel().getColumn(2).setCellRenderer(new FAENAS.ColorCellRenderer());
+        Set<String> aniosUsados = new HashSet<>();
+
+        for (String mesAño : meses) {
+            String[] partes = mesAño.split(" ");
+            String mes = partes[0];
+            String año = partes[1];
+
+            // Si el año ya fue procesado, lo saltamos
+            if (aniosUsados.contains(año)) {
+                continue; // pasa al siguiente mesAño
+            }
+
+            // Marcamos el año como ya usado
+            aniosUsados.add(año);
+
+            // Esto imprime el valor del año, no el texto "año"
+            char estado = restante.compareTo(BigDecimal.valueOf(100)) >= 0 ? 'O' : 'X';
+            char pago;
+
+            if (completarPago(100.3)) {
+                pago = '0';
+            } else {
+                pago = 'X';
+            }
+
+            restante = restante.subtract(BigDecimal.valueOf(100));
+
+            // Solo se agrega una fila por año
+            model.addRow(new Object[]{año, pago, pago, pago, pago, pago});
+
+        }
+        int anioDeuda = aniosUsados.size();
+        System.out.println("año" + anioDeuda);
+        txtAdeudo.setText(anioDeuda * 1800 + "");
+
+    }
+
+    private Boolean completarPago(Double Pago) {
+        return false;
+    }
+
     private Usuario buscarUsuario(int folio) {
         String sql = "SELECT nombre, fecha_nacimiento FROM usuarios WHERE id = ?";
         try (java.sql.Connection con = new DataBaseConnection().getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
@@ -380,6 +489,87 @@ public class COOPERACIONES extends javax.swing.JFrame {
         }
         return null;
     }
+
+    private void actualizarTotalCoop(int folio, BigDecimal cantidad) {
+    String sql = "UPDATE usuarios SET \"totalCoop\" = COALESCE(\"totalCoop\", 0) + ? WHERE id = ?";
+    try (java.sql.Connection con = new DataBaseConnection().getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+
+        ps.setBigDecimal(1, cantidad);
+        ps.setInt(2, folio);
+        ps.executeUpdate();
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        Mensajes.error(this, "Error al actualizar totalCoop: " + e.getMessage());
+    }
+}
+    
+    private boolean pagarUnAnio() {
+    DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+
+    for (int row = 0; row < model.getRowCount(); row++) {
+
+        // Convertimos SIEMPRE a String para evitar ClassCastException
+        String castilloA = String.valueOf(model.getValueAt(row, 1));
+
+        // Si esta fila tiene adeudo (X)
+        if ("X".equalsIgnoreCase(castilloA)) {
+
+            // Marca toda la fila como pagada
+            model.setValueAt("O", row, 1);
+            model.setValueAt("O", row, 2);
+            model.setValueAt("O", row, 3);
+            model.setValueAt("O", row, 4);
+            model.setValueAt("O", row, 5);
+
+            return true;
+        }
+    }
+
+    return false;
+}
+    
+    private boolean pagarCantidad(BigDecimal cantidad) {
+
+    DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+
+    // Costos por columna
+    int[] costos = {400, 400, 400, 400, 200};
+
+    for (int row = 0; row < model.getRowCount(); row++) {
+
+        for (int col = 1; col <= 5; col++) {
+
+            String valorActual = String.valueOf(model.getValueAt(row, col));
+
+            // Si ya está pagado, saltar
+            if ("O".equalsIgnoreCase(valorActual)) continue;
+
+            int costoCampo = costos[col - 1];
+
+            // Si alcanza para pagar este campo
+            if (cantidad.compareTo(BigDecimal.valueOf(costoCampo)) >= 0) {
+
+                // Marcar pagado
+                model.setValueAt("O", row, col);
+
+                // Restar costo de la cantidad
+                cantidad = cantidad.subtract(BigDecimal.valueOf(costoCampo));
+
+            } else {
+                // No alcanza para pagar esta casilla
+                return true;
+            }
+        }
+    }
+
+    return true;
+}
+
+    
+
+    
     /**
      * @param args the command line arguments
      */
@@ -423,6 +613,7 @@ public class COOPERACIONES extends javax.swing.JFrame {
         });
     }
 
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBuscar;
     private javax.swing.JButton btnGenerarPago;
@@ -438,7 +629,7 @@ public class COOPERACIONES extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable tabla;
+    private javax.swing.JTable jTable1;
     private javax.swing.JTextField txtAdeudo;
     private javax.swing.JTextField txtAnioNac;
     private javax.swing.JTextField txtCostoCooperacion;

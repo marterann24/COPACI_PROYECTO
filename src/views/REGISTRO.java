@@ -2,6 +2,7 @@ package views;
 
 import DB.DataBaseConnection;
 import Model.Usuario;
+import cjb.ci.CtrlInterfaz;
 import cjb.ci.Mensajes;
 import copaci_proyecto.Mtd;
 
@@ -21,13 +22,15 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
 import com.toedter.calendar.JDateChooser;
+import java.time.YearMonth;
 import java.time.ZoneId;
+import java.util.HashSet;
 
 public class REGISTRO extends javax.swing.JFrame {
 
     private Usuario user;
 
-     public REGISTRO() {
+    public REGISTRO() {
         LocalDate fecha = LocalDate.now();
         DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         String fechaFormato = fecha.format(formato);
@@ -35,17 +38,57 @@ public class REGISTRO extends javax.swing.JFrame {
         txtfechaAlta.setText(fechaFormato);
 
         txtfechaAlta.setEditable(false);
-  
 
-    txtfechaAlta.addMouseListener(new java.awt.event.MouseAdapter() {
-        @Override
-        public void mouseClicked(java.awt.event.MouseEvent evt) {
-            txtfechaAltaMouseClicked(evt);
-        }
-    });
-}
+        /*
+        
+         {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        LocalDate fechaActual = LocalDate.now();  // Fecha simulada
 
+        try
+        {
+            LocalDate fechaMayoria = LocalDate.parse(fechaMayoriaStr, formatter);
 
+            if (fechaMayoria.isAfter(fechaActual))
+            {
+                return new String[0];  // Vacío si futura
+            }
+
+            // Usar HashSet explícitamente (NO Set)
+            HashSet<Integer> añosSet = new HashSet<Integer>();
+
+            YearMonth inicio = YearMonth.from(fechaMayoria);
+            YearMonth actualYM = YearMonth.from(fechaActual);
+
+            for (YearMonth ym = inicio; !ym.isAfter(actualYM); ym = ym.plusMonths(1))
+            {
+                añosSet.add(ym.getYear());
+            }
+
+            // Convertir a array ordenado
+            Integer[] añosArray = añosSet.toArray(new Integer[añosSet.size()]);
+            Arrays.sort(añosArray);
+            String[] años = new String[añosArray.length];
+            for (int i = 0; i < añosArray.length; i++)
+            {
+                años[i] = String.valueOf(añosArray[i]);
+            }
+
+            return años;
+
+        } catch (DateTimeParseException e)
+        {
+            throw new DateTimeParseException("Formato de fecha inválido: se espera dd/MM/yyyy", fechaMayoriaStr, e.getErrorIndex());
+        }
+    }
+         */
+        txtfechaAlta.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtfechaAltaMouseClicked(evt);
+            }
+        });
+    }
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -86,7 +129,7 @@ public class REGISTRO extends javax.swing.JFrame {
         jPanel4 = new javax.swing.JPanel();
         jLabel16 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
-        btnnormal = new javax.swing.JRadioButton();
+        btnalCorriente = new javax.swing.JRadioButton();
         btnExtemporaneo = new javax.swing.JRadioButton();
         txtOcupacion1 = new javax.swing.JTextField();
 
@@ -98,7 +141,7 @@ public class REGISTRO extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(204, 255, 204));
 
-        jPanel1.setBackground(new java.awt.Color(204, 255, 204));
+        jPanel1.setBackground(new java.awt.Color(0, 204, 255));
 
         jLabel3.setFont(new java.awt.Font("Segoe UI Black", 0, 12)); // NOI18N
         jLabel3.setText("NOMBRE:");
@@ -173,9 +216,10 @@ public class REGISTRO extends javax.swing.JFrame {
             }
         });
 
-        jPanel4.setBackground(new java.awt.Color(102, 255, 102));
+        jPanel4.setBackground(new java.awt.Color(0, 0, 204));
 
         jLabel16.setFont(new java.awt.Font("Segoe UI Black", 0, 24)); // NOI18N
+        jLabel16.setForeground(new java.awt.Color(255, 255, 255));
         jLabel16.setText("REGISTRO DE EXPEDIENTE");
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/vistas/imagenes/FONDO1.jpg"))); // NOI18N
@@ -200,9 +244,14 @@ public class REGISTRO extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        grupoExtemporaneo.add(btnnormal);
-        btnnormal.setFont(new java.awt.Font("Segoe UI Black", 0, 12)); // NOI18N
-        btnnormal.setText("NORMAL");
+        grupoExtemporaneo.add(btnalCorriente);
+        btnalCorriente.setFont(new java.awt.Font("Segoe UI Black", 0, 12)); // NOI18N
+        btnalCorriente.setText("AL CORRIENTE");
+        btnalCorriente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnalCorrienteActionPerformed(evt);
+            }
+        });
 
         grupoExtemporaneo.add(btnExtemporaneo);
         btnExtemporaneo.setFont(new java.awt.Font("Segoe UI Black", 0, 12)); // NOI18N
@@ -257,7 +306,7 @@ public class REGISTRO extends javax.swing.JFrame {
                     .addComponent(boxEstadoCivil, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel14)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(btnnormal)
+                        .addComponent(btnalCorriente)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(btnExtemporaneo)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -334,7 +383,7 @@ public class REGISTRO extends javax.swing.JFrame {
                         .addComponent(txtfechaAlta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnnormal)
+                    .addComponent(btnalCorriente)
                     .addComponent(btnExtemporaneo))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -435,30 +484,32 @@ public class REGISTRO extends javax.swing.JFrame {
     }//GEN-LAST:event_btnRegresarActionPerformed
 
     private void txtfechaAltaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtfechaAltaMouseClicked
-    JDateChooser chooser = new JDateChooser(); 
-    chooser.setDateFormatString("dd/MM/yyyy");
+        JDateChooser chooser = new JDateChooser();
+        chooser.setDateFormatString("dd/MM/yyyy");
 
-    int opcion = javax.swing.JOptionPane.showConfirmDialog(
-            this,
-            chooser,
-            "Selecciona la fecha de alta",
-            javax.swing.JOptionPane.OK_CANCEL_OPTION
-    );
+        int opcion = javax.swing.JOptionPane.showConfirmDialog(
+                this,
+                chooser,
+                "Selecciona la fecha de alta",
+                javax.swing.JOptionPane.OK_CANCEL_OPTION
+        );
 
-    if (opcion == javax.swing.JOptionPane.OK_OPTION) {
-        java.util.Date fechaSeleccionada = chooser.getDate();
-        if (fechaSeleccionada != null) {
-            LocalDate fecha = fechaSeleccionada.toInstant()
-                    .atZone(ZoneId.systemDefault())
-                    .toLocalDate();
+        if (opcion == javax.swing.JOptionPane.OK_OPTION) {
+            java.util.Date fechaSeleccionada = chooser.getDate();
+            if (fechaSeleccionada != null) {
+                LocalDate fecha = fechaSeleccionada.toInstant()
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDate();
 
-            DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-            txtfechaAlta.setText(fecha.format(formato));
+                DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+                txtfechaAlta.setText(fecha.format(formato));
+            }
         }
-    }
     }//GEN-LAST:event_txtfechaAltaMouseClicked
 
-
+    private void btnalCorrienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnalCorrienteActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnalCorrienteActionPerformed
 
     private boolean validarFormulario() {
         if (txtNombre.getText().trim().isEmpty()) {
@@ -571,85 +622,99 @@ public class REGISTRO extends javax.swing.JFrame {
 
         // Activo
         user.setActivo(true);
+        /*
+        CtrlInterfaz.limpia(txtAdeudo, txtAnioNac, txtFolio, txtNombre, txtTotalPagado);
+        // Pagado
+        if (btnalCorriente.isSelected()) {
+            double pagadofaenas = 100
+                    * CtrlInterfaz.limpia(txtAdeudo, txtAnioNac, txtFolio, txtNombre, txtTotalPagado);
+        }
+         */
 
         return user;
     }
 
     // Inserta y regresa el ID generado (folio)
     private int createUsuario(Usuario usuario) {
-        String sql = """
-        INSERT INTO usuarios (
-            nombre,
-            manzana,
-            fecha_nacimiento,
-            lugar_nacimiento,
-            domicilio,
-            estado_civil,
-            ocupacion,
-            telefono,
-            max_estudios,
-            certificado,
-            fecha_alta,
-            es_extemporaneo,
-            es_originario,
-            fecha_registro,
-            activo
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        RETURNING id
-        """;
+    String sql = """
+    INSERT INTO usuarios (
+        nombre,
+        manzana,
+        fecha_nacimiento,
+        lugar_nacimiento,
+        domicilio,
+        estado_civil,
+        ocupacion,
+        telefono,
+        max_estudios,
+        certificado,
+        fecha_alta,
+        es_extemporaneo,
+        es_originario,
+        fecha_registro,
+        activo,
+        "totalFaenas",
+        "totalCoop"
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    RETURNING id
+    """;
 
-        try (Connection conexion = new DataBaseConnection().getConnection();
-             PreparedStatement pstmt = conexion.prepareStatement(sql)) {
+    try (Connection conexion = new DataBaseConnection().getConnection();
+         PreparedStatement pstmt = conexion.prepareStatement(sql)) {
 
-            int i = 1;
+        int i = 1;
 
-            pstmt.setString(i++, usuario.getNombre());
-            pstmt.setString(i++, usuario.getManzana());
+        pstmt.setString(i++, usuario.getNombre());
+        pstmt.setString(i++, usuario.getManzana());
 
-            if (usuario.getFechaNacimiento() != null) {
-                pstmt.setDate(i++, Date.valueOf(usuario.getFechaNacimiento()));
-            } else {
-                pstmt.setNull(i++, java.sql.Types.DATE);
-            }
-
-            pstmt.setString(i++, usuario.getLugarNacimiento());
-            pstmt.setString(i++, usuario.getDomicilio());
-            pstmt.setString(i++, String.valueOf(usuario.getEstadoCivil()));
-            pstmt.setString(i++, usuario.getOcupacion());
-            pstmt.setString(i++, usuario.getTelefono());
-            pstmt.setString(i++, usuario.getMaxEstudios());
-            pstmt.setString(i++, usuario.getCertificado());
-
-            if (usuario.getFechaAlta() != null) {
-                pstmt.setDate(i++, Date.valueOf(usuario.getFechaAlta()));
-            } else {
-                pstmt.setNull(i++, java.sql.Types.DATE);
-            }
-
-            pstmt.setBoolean(i++, usuario.isEsExtemporaneo());
-            pstmt.setBoolean(i++, usuario.isEsOriginario());
-
-            LocalDateTime fechaRegistro = usuario.getFechaRegistro() != null
-                    ? usuario.getFechaRegistro()
-                    : LocalDateTime.now();
-            pstmt.setTimestamp(i++, Timestamp.valueOf(fechaRegistro));
-
-            pstmt.setBoolean(i++, usuario.isActivo());
-
-            try (ResultSet rs = pstmt.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getInt("id");
-                } else {
-                    return -1;
-                }
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-            Mensajes.error(this, "Error al registrar el usuario: " + e.getMessage());
-            return -1;
+        if (usuario.getFechaNacimiento() != null) {
+            pstmt.setDate(i++, Date.valueOf(usuario.getFechaNacimiento()));
+        } else {
+            pstmt.setNull(i++, java.sql.Types.DATE);
         }
+
+        pstmt.setString(i++, usuario.getLugarNacimiento());
+        pstmt.setString(i++, usuario.getDomicilio());
+        pstmt.setString(i++, String.valueOf(usuario.getEstadoCivil()));
+        pstmt.setString(i++, usuario.getOcupacion());
+        pstmt.setString(i++, usuario.getTelefono());
+        pstmt.setString(i++, usuario.getMaxEstudios());
+        pstmt.setString(i++, usuario.getCertificado());
+
+        if (usuario.getFechaAlta() != null) {
+            pstmt.setDate(i++, Date.valueOf(usuario.getFechaAlta()));
+        } else {
+            pstmt.setNull(i++, java.sql.Types.DATE);
+        }
+
+        pstmt.setBoolean(i++, usuario.isEsExtemporaneo());
+        pstmt.setBoolean(i++, usuario.isEsOriginario());
+
+        LocalDateTime fechaRegistro = usuario.getFechaRegistro() != null
+                ? usuario.getFechaRegistro()
+                : LocalDateTime.now();
+        pstmt.setTimestamp(i++, Timestamp.valueOf(fechaRegistro));
+
+        pstmt.setBoolean(i++, usuario.isActivo());
+
+        // Valores iniciales en 0 para evitar NULL
+        pstmt.setDouble(i++, 0.0); // "totalFaenas"
+        pstmt.setDouble(i++, 0.0); // "totalCoop"
+
+        try (ResultSet rs = pstmt.executeQuery()) {
+            if (rs.next()) {
+                return rs.getInt("id");
+            } else {
+                return -1;
+            }
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        Mensajes.error(this, "Error al registrar el usuario: " + e.getMessage());
+        return -1;
     }
+}
 
     private void limpiarFormulario() {
         txtNombre.setText("");
@@ -668,6 +733,18 @@ public class REGISTRO extends javax.swing.JFrame {
         LocalDate fecha = LocalDate.now();
         DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         txtfechaAlta.setText(fecha.format(formato));
+    }
+
+    public static String fechaMayoriadeEdad(String fechaNacimiento) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        try {
+            LocalDate nacimiento = LocalDate.parse(fechaNacimiento, formatter);
+            LocalDate mayoria = nacimiento.plusYears(18);
+            return mayoria.format(formatter);
+        } catch (DateTimeParseException e) {
+            System.out.println("Formato de fecha invalido");
+        }
+        return null;
     }
 
     public static void main(String args[]) {
@@ -702,7 +779,7 @@ public class REGISTRO extends javax.swing.JFrame {
     private javax.swing.JRadioButton btnNo;
     private javax.swing.JButton btnRegresar;
     private javax.swing.JRadioButton btnSi;
-    private javax.swing.JRadioButton btnnormal;
+    private javax.swing.JRadioButton btnalCorriente;
     private javax.swing.ButtonGroup grupoExtemporaneo;
     private javax.swing.ButtonGroup grupoOriginario;
     private javax.swing.JEditorPane jEditorPane1;

@@ -603,7 +603,7 @@ public class FAENAS extends javax.swing.JFrame {
         }
         return null;
     }
-
+        
     private void limpiarCampos() {
         txtNombre.setText("");
         txtAnioNac.setText("");
