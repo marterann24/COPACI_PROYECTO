@@ -1,48 +1,32 @@
 # Archivos de NetBeans
 /nbproject/private/
-/nbproject/project.properties
-/nbproject/project.xml
-/build/
-/dist/
-/.nb-gradle/
+src/DB/config/database.properties
+!src/DB/config/*.example
 
-# Archivos compilados
+build/
+dist/
+.nb-gradle/
+
 *.class
 *.jar
 *.war
 *.ear
-*.classpath
-*.project
-
-# Logs
 *.log
-logs/
-
-# Archivos del sistema
-.DS_Store
-Thumbs.db
-
-# Archivos de configuración local 
-/src/DB/config/database.properties
-*.properties
-!*.properties.example
-
-# Base de datos local (si usas alguna)
-*.db
-*.sqlite
-/database/
-
-# Archivos temporales
 *.tmp
 *.temp
 
-# Archivos de IDE
-/.idea/
-/.vscode/
+.DS_Store
+Thumbs.db
+
+.idea/
+.vscode/
 *.iml
 
-# Target directories (Maven/Gradle)
-/target/
-/.settings/
-/.metadata/
-/bin/
+*.db
+*.sqlite
+database/
+
+target/
+.settings/
+.metadata/
+bin/
