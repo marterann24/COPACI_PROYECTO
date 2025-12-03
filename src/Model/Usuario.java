@@ -190,7 +190,9 @@ public class Usuario {
     public void setActivo(boolean activo) {
         this.activo = activo;
     }
-
+    
+    
+    
     @Override
     public String toString() {
         return "Usuario{" +
@@ -211,5 +213,33 @@ public class Usuario {
                 ", fechaRegistro=" + fechaRegistro +
                 ", activo=" + activo +
                 '}';
+    }
+
+    /**
+     * @return the pagofaenas
+     */
+    public double getPagofaenas() {
+        return pagofaenas;
+    }
+
+    /**
+     * @param pagofaenas the pagofaenas to set
+     */
+    public void setPagofaenas(double pagofaenas) {
+        this.pagofaenas = pagofaenas;
+    }
+
+    /**
+     * @return the pagocoop
+     */
+    public double getPagocoop() {
+        return pagocoop;
+    }
+
+    /**
+     * @param pagocoop the pagocoop to set
+     */
+    public void setPagocoop(double pagocoop) {
+        this.pagocoop = pagocoop;
     }
 }
