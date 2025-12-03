@@ -1,0 +1,11 @@
+
+*****Agregar jars en Libraries 
+-CtrlInterfaz.jar
+-EDDEstructuras.jar
+-Lecturas.jar
+-ManipulaArchivos.jar
+-jcalendar.jar
+
+
+*****Agregar Driver para conectar la base de datos 
+-postgresql-42.7.7.jar
